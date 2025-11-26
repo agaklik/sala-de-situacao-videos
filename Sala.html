@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Sala de Situação - Galeria de Vídeos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .thumbnail-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .thumbnail-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover .thumbnail-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-overlay::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 20px solid white;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 5px;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        a.video-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .gallery { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+            body { padding: 20px 10px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6rem; }
+            .subtitle { font-size: 1rem; }
+            .gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema Sala de Situação</h1>
+            <p class="subtitle">Galeria de Vídeos Educativos</p>
+        </header>
+
+        <div class="gallery">
+            <!-- 1 -->
+            <a href="https://www.youtube.com/watch?v=VPGIYUR0r1o" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/VPGIYUR0r1o/hqdefault.jpg" alt="Governança – Ajuda Online">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Governança – Ajuda Online</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 2 -->
+            <a href="https://www.youtube.com/watch?v=1O2ZGRcd1WM" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/1O2ZGRcd1WM/hqdefault.jpg" alt="Gestão do Relacionamento com Pessoas – Tela Inicial">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Gestão do Relacionamento com Pessoas – Tela Inicial</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 3 -->
+            <a href="https://www.youtube.com/watch?v=av_weSkb5Rc" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/av_weSkb5Rc/hqdefault.jpg" alt="Gestão do Relacionamento com Pessoas – Tela de Contribuinte">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Gestão do Relacionamento com Pessoas – Tela de Contribuinte</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 4 -->
+            <a href="https://www.youtube.com/watch?v=ey3XR7JQS3s" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/ey3XR7JQS3s/hqdefault.jpg" alt="Gestão do Relacionamento com Pessoas – Tela de Fornecedor">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Gestão do Relacionamento com Pessoas – Tela de Fornecedor</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 5 -->
+            <a href="https://www.youtube.com/watch?v=C9FmVh1s6CU" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/C9FmVh1s6CU/hqdefault.jpg" alt="Gestão do Relacionamento com Pessoas – Tela de Servidor">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Gestão do Relacionamento com Pessoas – Tela de Servidor</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 6 -->
+            <a href="https://www.youtube.com/watch?v=WIkgabPA5KY" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/WIkgabPA5KY/hqdefault.jpg" alt="Gestão do Relacionamento com Pessoas – Tela de Processos/Ouvidoria">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Gestão do Relacionamento com Pessoas – Tela de Processos/Ouvidoria</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 7 -->
+            <a href="https://www.youtube.com/watch?v=83naoDRdrQA" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/83naoDRdrQA/hqdefault.jpg" alt="Saldo Obrigações">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Saldo Obrigações</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 8 -->
+            <a href="https://www.youtube.com/watch?v=sJdx5Nt2-LA" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/sJdx5Nt2-LA/hqdefault.jpg" alt="Valores Lançados">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Valores Lançados</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 9 -->
+            <a href="https://www.youtube.com/watch?v=5lud8tM5N7M" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/5lud8tM5N7M/hqdefault.jpg" alt="Valores Arrecadados">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Valores Arrecadados</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 10 -->
+            <a href="https://www.youtube.com/watch?v=boH7HSNxZpM" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/boH7HSNxZpM/hqdefault.jpg" alt="Análise da Inadimplência por Vencimento">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Análise da Inadimplência por Vencimento</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 11 -->
+            <a href="https://www.youtube.com/watch?v=oRQT_NZPaGk" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/oRQT_NZPaGk/hqdefault.jpg" alt="Execução de Receita">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Execução de Receita</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 12 -->
+            <a href="https://www.youtube.com/watch?v=-5BPrRQihTA" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/-5BPrRQihTA/hqdefault.jpg" alt="Receita Corrente Líquida">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Receita Corrente Líquida</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 13 -->
+            <a href="https://www.youtube.com/watch?v=HEh_ZBFo-Vs" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/HEh_ZBFo-Vs/hqdefault.jpg" alt="Execução de Despesa">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Execução de Despesa</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 14 -->
+            <a href="https://www.youtube.com/watch?v=5_p-m5tOy5Q" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/5_p-m5tOy5Q/hqdefault.jpg" alt="Obrigações Pagas">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Obrigações Pagas</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 15 -->
+            <a href="https://www.youtube.com/watch?v=ieKiBQbIVng" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/ieKiBQbIVng/hqdefault.jpg" alt="Ciclo da Execução Orçamentária">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Ciclo da Execução Orçamentária</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 16 -->
+            <a href="https://www.youtube.com/watch?v=w9yteBvaM2c" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/w9yteBvaM2c/hqdefault.jpg" alt="Resultado Orçamentário">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Resultado Orçamentário</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 17 -->
+            <a href="https://www.youtube.com/watch?v=Y9SCnRvZkYs" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/Y9SCnRvZkYs/hqdefault.jpg" alt="Distribuição de Vencimentos">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Distribuição de Vencimentos</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 18 -->
+            <a href="https://www.youtube.com/watch?v=8b1ip5FEQ_g" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/8b1ip5FEQ_g/hqdefault.jpg" alt="Detalhamento Vencimentos">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Detalhamento Vencimentos</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 19 -->
+            <a href="https://www.youtube.com/watch?v=PWhkCqpybaM" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/PWhkCqpybaM/hqdefault.jpg" alt="Distribuição de Funcionários">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Distribuição de Funcionários</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 20 -->
+            <a href="https://www.youtube.com/watch?v=WBfYKozENMk" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/WBfYKozENMk/hqdefault.jpg" alt="Distribuição de Horas">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Distribuição de Horas</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 21 -->
+            <a href="https://www.youtube.com/watch?v=ScvtJ8-ppy4" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/ScvtJ8-ppy4/hqdefault.jpg" alt="Afastamento">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Afastamento</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 22 -->
+            <a href="https://www.youtube.com/watch?v=fImTGIT_C1A" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/fImTGIT_C1A/hqdefault.jpg" alt="Faltas">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Faltas</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 23 -->
+            <a href="https://www.youtube.com/watch?v=WZPn1c2Rs08" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/WZPn1c2Rs08/hqdefault.jpg" alt="Calendário de Licitações">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Calendário de Licitações</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 24 -->
+            <a href="https://www.youtube.com/watch?v=7NBlhlFsXW0" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/7NBlhlFsXW0/hqdefault.jpg" alt="Processo Licitatório">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Processo Licitatório</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 25 -->
+            <a href="https://www.youtube.com/watch?v=zP_ZCeYkZMw" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/zP_ZCeYkZMw/hqdefault.jpg" alt="Contratos a Vencer">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Contratos a Vencer</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 26 -->
+            <a href="https://www.youtube.com/watch?v=CW1Ajx7k81c" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/CW1Ajx7k81c/hqdefault.jpg" alt="Saldo Patrimonial">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Saldo Patrimonial</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 27 -->
+            <a href="https://www.youtube.com/watch?v=VTyQHWaxUZg" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/VTyQHWaxUZg/hqdefault.jpg" alt="Movimentação Patrimonial">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Movimentação Patrimonial</h3>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 28 -->
+            <a href="https://www.youtube.com/watch?v=beU7KxIOjPk" target="_blank" rel="noopener noreferrer" class="video-link">
+                <div class="video-card">
+                    <div class="thumbnail-wrapper">
+                        <img src="https://i.ytimg.com/vi/beU7KxIOjPk/hqdefault.jpg" alt="Estoque de Empregos Formais">
+                        <div class="play-overlay"></div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Estoque de Empregos Formais</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
